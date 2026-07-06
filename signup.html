@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up – StreamVault</title>
+
+    <!-- Font & Base Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ============================================================
+           RESET & BASE
+           ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #252540;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b8;
+            --text-muted: #6a6a82;
+            --border-color: #2a2a42;
+            --gradient-start: #9b99fe;
+            --gradient-end: #2bc8b7;
+            --gradient: linear-gradient(135deg, #9b99fe, #2bc8b7);
+            --radius: 16px;
+            --radius-lg: 24px;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-heading: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(155, 153, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(155, 153, 254, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1.5px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gradient-start);
+            background: rgba(155, 153, 254, 0.08);
+        }
+
+        /* ===== SIGNUP CARD ===== */
+        .signup-wrapper {
+            width: 100%;
+            max-width: 460px;
+            padding: 20px;
+        }
+
+        .signup-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .signup-card:hover {
+            border-color: rgba(155, 153, 254, 0.15);
+        }
+
+        .signup-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+
+        .signup-logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .signup-title {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .signup-title .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .signup-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+        }
+
+        /* ===== FORM ===== */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: var(--font);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--gradient-start);
+            box-shadow: 0 0 0 3px rgba(155, 153, 254, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* ===== CUSTOM DROPDOWN ===== */
+        .custom-select {
+            position: relative;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .custom-select .selected {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: var(--font);
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .custom-select .selected:hover {
+            border-color: var(--gradient-start);
+        }
+
+        .custom-select .selected .arrow {
+            transition: transform 0.3s ease;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .custom-select.open .selected .arrow {
+            transform: rotate(180deg);
+        }
+
+        .custom-select .dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 10;
+            box-shadow: var(--shadow);
+        }
+
+        .custom-select.open .dropdown {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .custom-select .dropdown .option {
+            padding: 10px 16px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .custom-select .dropdown .option:hover {
+            background: rgba(155, 153, 254, 0.06);
+            color: var(--text-primary);
+        }
+
+        .custom-select .dropdown .option.active {
+            background: rgba(155, 153, 254, 0.08);
+            color: var(--text-primary);
+        }
+
+        .form-group .helper-text {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ===== SIGNUP BUTTON ===== */
+        .signup-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+
+        /* ===== LOGIN LINK ===== */
+        .login-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .login-link a {
+            color: var(--gradient-start);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .login-link a:hover {
+            color: var(--gradient-end);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 480px) {
+            .signup-card {
+                padding: 32px 20px 28px;
+            }
+
+            .signup-logo img {
+                height: 48px;
+            }
+
+            .signup-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .signup-card {
+                padding: 24px 16px 20px;
+            }
+
+            .signup-logo img {
+                height: 40px;
+            }
+
+            .signup-title {
+                font-size: 1.3rem;
+            }
+
+            .form-group input,
+            .custom-select .selected {
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== SIGNUP CARD ===== -->
+    <div class="signup-wrapper">
+        <div class="signup-card">
+
+            <!-- Logo -->
+            <div class="signup-logo">
+                <a href="index.html" aria-label="StreamVault home">
+                    <img src="logo.webp" alt="StreamVault" />
+                </a>
+            </div>
+
+            <!-- Title -->
+            <h1 class="signup-title">Create <span class="highlight">Account</span></h1>
+            <p class="signup-subtitle">Join StreamVault and start your journey</p>
+
+            <!-- Form -->
+            <form id="signupForm">
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="John Doe" required />
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required />
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required />
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="••••••••" required />
+                </div>
+
+                <!-- Role (Custom Dropdown) -->
+                <div class="form-group">
+                    <label>Role</label>
+                    <div class="custom-select" id="roleSelect">
+                        <div class="selected" id="roleSelected">
+                            <span id="roleDisplay">Select a role</span>
+                            <span class="arrow">▾</span>
+                        </div>
+                        <div class="dropdown" id="roleDropdown">
+                            <div class="option" data-value="admin">Admin</div>
+                            <div class="option" data-value="viewer">Viewer</div>
+                        </div>
+                    </div>
+                    <span class="helper-text">Choose your account type</span>
+                </div>
+
+                <!-- Sign Up Button -->
+                <button type="submit" class="btn btn-primary signup-btn">Create Account</button>
+            </form>
+
+            <!-- Login Link -->
+            <div class="login-link">
+                Already have an account? <a href="login.html">Sign in</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // ============================================================
+            // CUSTOM DROPDOWN
+            // ============================================================
+
+            const select = document.getElementById('roleSelect');
+            const selected = document.getElementById('roleSelected');
+            const display = document.getElementById('roleDisplay');
+            const dropdown = document.getElementById('roleDropdown');
+            const options = dropdown.querySelectorAll('.option');
+
+            // Toggle dropdown
+            selected.addEventListener('click', function (e) {
+                e.stopPropagation();
+                select.classList.toggle('open');
+            });
+
+            // Select option
+            options.forEach(function (option) {
+                option.addEventListener('click', function () {
+                    const value = this.dataset.value;
+                    const label = this.textContent;
+
+                    // Update display
+                    display.textContent = label;
+
+                    // Update active state
+                    options.forEach(function (opt) {
+                        opt.classList.remove('active');
+                    });
+                    this.classList.add('active');
+
+                    // Close dropdown
+                    select.classList.remove('open');
+                });
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function () {
+                select.classList.remove('open');
+            });
+
+            // ============================================================
+            // FORM SUBMISSION — Redirect to login.html
+            // ============================================================
+
+            const form = document.getElementById('signupForm');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                window.location.href = 'login.html';
+            });
+
+        })();
+    </script>
+
+</body>
+
+</html>
